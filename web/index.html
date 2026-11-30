@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="app-token" content="__APP_TOKEN__">
+  <title>素材索引器</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar" aria-label="素材库导航">
+    <div class="brand"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>素材索引器</span></div>
+    <button id="root-button" class="library-button" type="button"><span>素材库目录</span><strong id="root-name">添加目录</strong><small id="root-path"></small></button>
+    <nav class="filters" aria-label="素材类别">
+      <button type="button" data-kind="" aria-pressed="true"><span aria-hidden="true">▦</span>全部素材</button>
+      <button type="button" data-kind="image" aria-pressed="false"><span aria-hidden="true">▧</span>图片</button>
+      <button type="button" data-kind="video" aria-pressed="false"><span aria-hidden="true">▷</span>视频</button>
+      <button type="button" data-kind="audio" aria-pressed="false"><span aria-hidden="true">♫</span>音频</button>
+    </nav>
+    <div class="sidebar-footer">
+      <button id="watch-button" type="button" class="side-button"><span class="indicator" id="watch-indicator" aria-hidden="true"></span><span id="watch-label">收件箱监看</span></button>
+      <button id="history-button" type="button" class="side-button" disabled>命名记录</button>
+      <button id="stop-button" type="button" class="side-button">退出应用</button>
+    </div>
+  </aside>
+  <main>
+    <header class="topbar">
+      <div><h1 id="view-title">全部素材</h1><p class="count" id="asset-count" aria-live="polite"></p></div>
+      <div class="actions">
+        <button id="scan-button" type="button" class="button secondary" disabled>刷新索引</button>
+        <button id="import-button" type="button" class="button primary" disabled><span aria-hidden="true">+</span> 导入并命名</button>
+      </div>
+    </header>
+    <div class="searchbar"><label class="search" for="search"><span class="magnifier" aria-hidden="true"></span><input id="search" type="search" aria-label="搜索素材" placeholder="搜索文件名、原名、标签或备注" autocomplete="off" disabled><kbd aria-hidden="true">/</kbd></label></div>
+    <section id="workspace" class="workspace" aria-label="搜索结果和素材详情">
+      <div class="results">
+        <div class="empty" id="empty" hidden>
+          <div class="empty-symbol" aria-hidden="true">▦</div>
+          <h2 id="empty-title"></h2><p id="empty-details"></p><button id="empty-action" type="button" class="button secondary"></button>
+        </div>
+        <div class="grid" id="grid"></div>
+        <nav class="pagination" id="pagination" aria-label="翻页" hidden>
+          <button id="previous" type="button" class="button secondary">上一页</button><span id="page-label"></span><button id="next" type="button" class="button secondary">下一页</button>
+        </nav>
+      </div>
+      <aside class="inspector" id="inspector" aria-label="素材详情" hidden>
+        <div class="inspector-header"><h2>素材详情</h2><button id="close-inspector" type="button" class="icon-button" aria-label="关闭详情">×</button></div>
+        <div id="preview" class="preview"></div>
+        <h3 id="asset-name"></h3>
+        <dl id="asset-meta"></dl>
+        <button id="copy-path" class="button secondary" type="button">复制文件路径</button>
+        <form id="metadata-form" class="stack">
+          <label>标签<input id="tags" maxlength="500" placeholder="用逗号分隔，例如 冬夜，片头"></label>
+          <label>备注<textarea id="note" maxlength="4000" rows="3" placeholder="记录用途或出处"></textarea></label>
+          <button type="submit" class="button secondary">保存标签和备注</button>
+        </form>
+      </aside>
+    </section>
+  </main>
+  <div id="notice" class="notice" role="status" hidden></div>
+
+  <dialog id="root-dialog" aria-labelledby="root-title">
+    <form id="root-form" class="stack">
+      <div class="dialog-heading"><h2 id="root-title">设置素材库</h2><button type="button" class="icon-button" data-close aria-label="关闭">×</button></div>
+      <p>将素材文件夹的完整路径粘贴到下面。索引会包含它的子文件夹。</p>
+      <label>文件夹路径<input id="root-input" type="text" placeholder="D:\素材库" required autocomplete="off"></label>
+      <button type="submit" class="button primary">建立索引</button>
+    </form>
+  </dialog>
+
+  <dialog id="import-dialog" aria-labelledby="import-title">
+    <form id="import-form" class="stack">
+      <div class="dialog-heading"><h2 id="import-title">导入并命名</h2><button type="button" class="icon-button" data-close aria-label="关闭">×</button></div>
+      <p>选中的素材会以新名字复制到收件箱。原文件名保留在索引里。</p>
+      <label>选择素材<input id="import-files" type="file" multiple required></label>
+      <label>名称前缀（可选）<input id="import-prefix" maxlength="32" placeholder="例如 冬夜-片头"></label>
+      <section id="import-preview" aria-label="命名预览" hidden>
+        <p id="preview-summary" aria-live="polite"></p>
+        <ul id="preview-names" class="name-list"></ul>
+      </section>
+      <progress id="import-progress" max="100" value="0" hidden></progress>
+      <p id="import-status" aria-live="polite" hidden></p>
+      <button type="submit" id="apply-import" class="button primary" disabled>导入</button>
+    </form>
+  </dialog>
+
+  <dialog id="watch-dialog" aria-labelledby="watch-title">
+    <form id="watch-form" class="stack">
+      <div class="dialog-heading"><h2 id="watch-title">收件箱监看</h2><button type="button" class="icon-button" data-close aria-label="关闭">×</button></div>
+      <p>开启后，应用会给新放进收件箱的素材改名。文件稳定后才处理，收件箱已有素材保留原名。</p>
+      <p id="inbox-path" class="path-display"></p>
+      <label class="check-row"><input id="watch-toggle" type="checkbox"> 在本次运行中监看收件箱</label>
+      <label>默认名称前缀（可选）<input id="watch-prefix" maxlength="32" placeholder="留空时按素材类别命名"></label>
+      <p class="file-example">命名示例 <code id="watch-example"></code></p>
+      <button type="submit" class="button primary">保存设置</button>
+    </form>
+  </dialog>
+
+  <dialog id="history-dialog" aria-labelledby="history-title">
+    <div class="stack">
+      <div class="dialog-heading"><h2 id="history-title">命名记录</h2><button type="button" class="icon-button" data-close aria-label="关闭">×</button></div>
+      <p>可恢复收件箱监看改名前的文件名。导入记录保留原文件名和新副本的去向。</p>
+      <p id="history-summary" aria-live="polite"></p>
+      <ul class="name-list" id="history-entries"></ul>
+      <nav id="history-pages" class="pagination" aria-label="命名记录翻页" hidden>
+        <button id="history-previous" type="button" class="button secondary">上一页</button><span id="history-page"></span><button id="history-next" type="button" class="button secondary">下一页</button>
+      </nav>
+      <button id="history-refresh" class="button secondary" type="button">刷新记录</button>
+    </div>
+  </dialog>
+</body>
+</html>
