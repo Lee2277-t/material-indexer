@@ -54,4 +54,4 @@ A local media catalog that Codex and DSH NEXT can search, preview, and use to ar
 - 命令行启动可运行 `python server.py`。测试时可用 `python server.py --no-browser --data-dir <临时目录>`，启动地址写到所选数据目录的 `runtime.json`。
 - 要复验 Agent 接入，便携版运行 `.\runtime\python.exe -X utf8 .\tests\smoke_agent.py`。源码版可使用 `python -X utf8 .\tests\smoke_agent.py`。测试使用临时素材和独立数据库，结束后关闭测试服务。
 
-本项目以 **AGPL-3.0-only** 发布，全文见 [LICENSE](LICENSE)。便携包内附带的 Python 运行时按其自身许可证分发，见 [第三方声明](THIRD-PARTY.md)。
+本项目以 **MIT** 发布，全文见 [LICENSE](LICENSE)。便携包内附带的 Python 运行时按其自身许可证分发，见 [第三方声明](THIRD-PARTY.md)。
