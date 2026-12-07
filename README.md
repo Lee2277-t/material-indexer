@@ -1,5 +1,7 @@
 # 素材索引器 0.4.2
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Latest release](https://img.shields.io/github/v/release/Lee2277-t/material-indexer?display_name=tag)](https://github.com/Lee2277-t/material-indexer/releases)
+
 **[下载 v0.4.2 · Windows x64 便携版](https://github.com/Lee2277-t/material-indexer/releases/download/v0.4.2/Material-Indexer-v0.4.2-Windows-x64.zip)**　·　[查看版本说明](https://github.com/Lee2277-t/material-indexer/releases/tag/v0.4.2)　·　[提交反馈](https://github.com/Lee2277-t/material-indexer/issues/new)
 
 A local media catalog that Codex and DSH NEXT can search, preview, and use to archive new outputs. Windows x64 public preview.
