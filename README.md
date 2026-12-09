@@ -13,7 +13,7 @@ A local media catalog that Codex and DSH NEXT can search, preview, and use to ar
 ## 第一次使用
 
 1. 解压整个文件夹，双击 `Start.bat`。应用会在默认浏览器中打开本地页面。
-2. 点击「添加目录」，粘贴素材文件夹的完整路径，例如 `D:\素材库`。应用会递归建立索引。
+2. 点击「添加目录」，粘贴素材文件夹的完整路径，例如 `D:\你的素材库`。应用会递归建立索引。
 3. 按文件名、原文件名、标签或备注搜索。点击卡片打开详情，或筛选图片、视频与音频。浏览器无法预览的格式仍可索引，可从详情复制路径。
 4. 查询时会检查目录变化，新增文件通常可以直接搜到。同一卷内移动或改名时，文件身份可用且匹配唯一的素材会保留标签和备注。必要时可手动点「刷新索引」。元数据保存在应用目录的 `work\library.sqlite3`。
 
@@ -38,12 +38,12 @@ A local media catalog that Codex and DSH NEXT can search, preview, and use to ar
 在素材索引器目录打开 PowerShell，把两个路径换成你的素材库和 Agent 实际打开的项目。执行后，新会话可以按任务发现项目技能。
 
 ```powershell
-.\Agent.bat --library-root 'D:\素材库' connect --project 'D:\项目' --codex
+.\Agent.bat --library-root 'D:\你的素材库' connect --project 'D:\你的项目' --codex
 ```
 
 - **Codex 和 DSH NEXT** 可从项目的 `.agents/skills/material-indexer/SKILL.md` 找到检索步骤和命令。命令返回 JSON，服务会按需在本机无界面启动。安装生成的是本机路径，适合留在本地项目。
 - **Codex 原生 MCP**。`--codex` 可为尚无 `.codex/config.toml` 的项目生成配置。项目已有配置时，可以按返回的 `codexToml` 添加片段。在 Codex 中确认信任该项目后再开新会话，便可使用搜索、详细记录和小图预览。完整示例见 [Agent 接入说明](integrations/README.md)。
-- **授权导入**。接入时增加 `--source-root 'D:\项目\输出'`。Agent 只会从这个目录读取要导入的文件，副本按预览后的名称进入素材库的收件箱，源文件保留。
+- **授权导入**。接入时增加 `--source-root 'D:\你的项目\输出'`。Agent 只会从这个目录读取要导入的文件，副本按预览后的名称进入素材库的收件箱，源文件保留。
 
 默认只给 Agent 读取权限。已有项目技能内容不同，或者同一个数据目录已绑定另一素材库时，接入命令会保留原配置并提示。需要隔离多个项目的数据时，可指定各自的 `--data-dir`。
 
